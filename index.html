@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrian Kazi · Portfolio</title>
+  <meta name="description" content="Portfolio of Adrian Kazi: engineering (trained models, pipelines, deployed apps) and science (experiments, ablations, write-ups) in deep learning and reinforcement learning.">
+  <link rel="icon" href="https://github.com/AdrianKazi.png?size=64">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .section-blurb { margin: 0 0 8px; color: var(--fg-muted); }
+    .section-head h2.section-title { font-size: 24px; font-weight: 600; margin: 0; }
+    .section-head { align-items: baseline; }
+    .profile-links { display: flex; flex-direction: column; gap: 8px; }
+  </style>
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="https://github.com/AdrianKazi.png?size=64" alt="" width="32" height="32">
+        <span>AdrianKazi</span><span class="brand-sep">/</span><span class="brand-repo">portfolio</span>
+      </a>
+      <button class="btn btn-icon" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5v-5a2.5 2.5 0 0 0 0 5ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.34 2.34a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06L2.34 3.4a.75.75 0 0 1 0-1.06Zm9.2 9.2a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06ZM0 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H.75A.75.75 0 0 1 0 8Zm13 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8ZM2.34 13.66a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 1 1 1.06 1.06L3.4 13.66a.75.75 0 0 1-1.06 0Zm9.2-9.2a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 1 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0Z"/></svg>
+      </button>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <div class="tabs-inner" id="tabs"></div>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="profile">
+      <img class="avatar" src="https://github.com/AdrianKazi.png?size=520" alt="Adrian Kazi" width="260" height="260">
+      <h1 class="profile-name"><span id="p-name"></span><span class="profile-login" id="p-login"></span></h1>
+      <p class="profile-bio" id="p-bio"></p>
+      <div class="profile-links">
+        <a class="btn btn-block" id="p-github" href="#">GitHub</a>
+        <a class="btn btn-block" id="p-linkedin" href="#">LinkedIn</a>
+      </div>
+      <ul class="profile-meta">
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.69.19a.75.75 0 0 1 .62 0l7.25 3.25a.75.75 0 0 1 0 1.37L8.31 8.06a.75.75 0 0 1-.62 0L2 5.5v3.25a.75.75 0 0 1-1.5 0V4.13a.75.75 0 0 1 .44-.69L7.69.19ZM8 1.7 2.58 4.13 8 6.55l5.42-2.42L8 1.7Zm-4.5 6.8a.75.75 0 0 1 .75.75v2.1c0 .2.1.4.28.53A6.2 6.2 0 0 0 8 13c1.5 0 2.62-.46 3.47-1.12a.66.66 0 0 0 .28-.53v-2.1a.75.75 0 0 1 1.5 0v2.1a2.16 2.16 0 0 1-.87 1.72A7.7 7.7 0 0 1 8 14.5a7.7 7.7 0 0 1-4.38-1.43 2.16 2.16 0 0 1-.87-1.72v-2.1a.75.75 0 0 1 .75-.75Z"/></svg><span id="p-edu"></span></li>
+      </ul>
+    </aside>
+
+    <main class="content" id="sections"></main>
+  </div>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Adrian Kazi</span>
+    <a href="https://github.com/AdrianKazi">GitHub</a>
+  </footer>
+
+  <script src="assets/projects.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
