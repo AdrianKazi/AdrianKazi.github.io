@@ -49,20 +49,6 @@ window.PROJECTS = [
     tech: ["Bayesian Inference", "NumPy", "Vercel"], lang: "Jupyter Notebook", year: 2024,
   },
   {
-    section: "engineering", status: "In progress",
-    title: "Domain-Aware LLM Pretraining",
-    repo: GH + "LLM-pretrain",
-    desc: "Reusable pipeline for continual pretraining and LoRA fine-tuning of LLMs on technical and scientific corpora.",
-    tech: ["PyTorch", "Hugging Face", "LoRA"], lang: "Python", year: 2025,
-  },
-  {
-    section: "engineering", status: "In progress",
-    title: "World Models: DreamerV3",
-    repo: GH + "world-models-dreamer",
-    desc: "From-scratch DreamerV3 reproduction. Environment validation and data generation done; world-model training next.",
-    tech: ["PyTorch", "World Models"], lang: "Python", year: 2026,
-  },
-  {
     section: "engineering",
     title: "Fraud Rank Web App",
     repo: GH + "Fraud-Rank-Web-App",
