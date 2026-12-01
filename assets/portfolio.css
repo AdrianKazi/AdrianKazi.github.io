@@ -1,0 +1,136 @@
+/* ---------- Section toggle ---------- */
+.toggle-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+.toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.toggle button:hover { color: var(--fg); }
+.toggle button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(31, 35, 40, 0.12), 0 0 0 1px var(--border);
+}
+.section-blurb { margin: 8px 0 20px; color: var(--fg-muted); }
+
+/* ---------- Project cards ---------- */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.is-open { border-color: var(--accent); }
+.card .repo-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card .repo-title { font-size: 18px; font-weight: 600; color: var(--accent); }
+.card .repo-desc { margin: 6px 0 10px; }
+.card .preview-hint { margin-left: auto; font-size: 12px; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 4px; }
+.card:hover .preview-hint { color: var(--accent); }
+
+/* ---------- README drawer ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 4, 9, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 40;
+}
+.scrim.is-open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(900px, 94vw);
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(1, 4, 9, 0.18);
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+.drawer.is-open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+.drawer-head h2 { margin: 0 0 6px; font-size: 20px; }
+.drawer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.drawer-links a { display: inline-flex; align-items: center; gap: 6px; }
+.drawer-close { margin-left: auto; flex: none; }
+.drawer-body { overflow-y: auto; padding: 24px 32px 48px; flex: 1; }
+.drawer-status { color: var(--fg-muted); }
+@media (max-width: 767px) {
+  .drawer { width: 100vw; }
+  .drawer-body { padding: 16px; }
+}
+body.no-scroll { overflow: hidden; }
+
+/* ---------- Rendered README ---------- */
+.md { font-size: 15px; line-height: 1.6; color: var(--fg); word-wrap: break-word; }
+.md > article > *:first-child, .md > *:first-child { margin-top: 0; }
+.md h1, .md h2, .md h3, .md h4 { margin: 24px 0 12px; line-height: 1.25; font-weight: 600; }
+.md h1 { font-size: 1.9em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-muted); }
+.md h2 { font-size: 1.45em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-muted); }
+.md h3 { font-size: 1.2em; }
+.md .markdown-heading { position: relative; }
+.md .anchor { display: none; }
+.md p, .md ul, .md ol, .md table, .md pre, .md blockquote, .md details { margin: 0 0 16px; }
+.md ul, .md ol { padding-left: 2em; }
+.md li + li { margin-top: 0.25em; }
+.md img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.md code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 85%;
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  background: var(--bg-hover);
+}
+.md pre {
+  padding: 16px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-muted);
+  line-height: 1.45;
+}
+.md pre code { padding: 0; background: transparent; font-size: 85%; }
+.md blockquote { padding: 0 1em; color: var(--fg-muted); border-left: 0.25em solid var(--border); }
+.md table { border-collapse: collapse; display: block; width: max-content; max-width: 100%; overflow: auto; }
+.md th, .md td { padding: 6px 13px; border: 1px solid var(--border); }
+.md tr:nth-child(2n) { background: var(--bg-subtle); }
+.md hr { height: 1px; border: 0; background: var(--border); margin: 24px 0; }
+.md summary { cursor: pointer; color: var(--accent); }
+.md math-renderer { display: inline; }
+.md math-renderer.js-display-math { display: block; overflow-x: auto; margin: 0 0 16px; }
