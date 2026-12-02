@@ -94,14 +94,14 @@ window.PROJECTS = [
     title: "LLMs in PyTorch",
     repo: GH + "LLMs-PyTorch",
     desc: "61 notebooks on the full LLM stack: tokenization and BPE, embeddings, a GPT built up block by block, pretraining on FineWeb (initialization, dropout, numerical scaling), fine-tuning (learning rates, freezing, PEFT, clipping, schedulers) and instruction tuning of GPT-2. Based on Mike X Cohen's LLM course.",
-    tech: ["PyTorch", "GPT-2", "BERT", "FineWeb"], lang: "Jupyter Notebook", year: 2026, years: "2025–2026",
+    tech: ["PyTorch", "GPT-2", "BERT", "FineWeb"], lang: "Jupyter Notebook", year: 2025,
   },
   {
     section: "science", featured: true,
     title: "Deep Learning in PyTorch",
     repo: GH + "DeepLearning-PyTorch",
     desc: "70 notebooks of experiments on how networks learn, generalize and fail: gradient descent and ANNs from scratch, regularization, metaparameters (batch size, normalization, activations, losses, optimizers, LR decay), weight initialization, autoencoders, CNNs, transfer learning and RNN/LSTM/GRU, plus 7 projects. Based on Mike X Cohen's deep learning course.",
-    tech: ["PyTorch", "CNN", "Autoencoders", "RNN"], lang: "Jupyter Notebook", year: 2025, years: "2025–2026",
+    tech: ["PyTorch", "CNN", "Autoencoders", "RNN"], lang: "Jupyter Notebook", year: 2025,
   },
   {
     section: "science", featured: true,
