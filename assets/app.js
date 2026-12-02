@@ -27,9 +27,10 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (id) => document.getElementById(id);
 
-  // Featured first, then the rest, then in progress, then course-based; newer first within each group.
+  // Featured first, then the rest, then in progress; within each group, the order in projects.js.
   const rank = (p) => (p.kind === "notes" ? 3 : p.featured ? 0 : p.status ? 2 : 1);
-  const order = (a, b) => rank(a) - rank(b) || b.year - a.year || a._i - b._i;
+  const order = (a, b) => rank(a) - rank(b) || a._i - b._i;
+  const NOTEBOOKS = window.NOTEBOOKS || {};
 
   const state = { section: SECTIONS[0].id, open: null };
   let lastFocus = null;
@@ -88,7 +89,7 @@
       <div class="repo-meta">
         ${p.lang ? `<span class="lang"><span class="lang-dot" style="background:${LANG_COLORS[p.lang] || "#8b949e"}"></span>${esc(p.lang)}</span>` : ""}
         ${p.tech && p.tech.length ? `<span class="tech">${p.tech.map(esc).join(" · ")}</span>` : ""}
-        <span>${p.year}</span>
+        <span>${esc(p.years || p.year)}</span>
         ${linksHtml(p)}
       </div>
     </li>`;
@@ -157,6 +158,24 @@
     });
   }
 
+  function notebooksHtml(repo) {
+    const groups = NOTEBOOKS[repo];
+    if (!groups) return "";
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    const blob = `https://github.com/${OWNER}/${repo}/blob/main/`;
+    const colab = `https://colab.research.google.com/github/${OWNER}/${repo}/blob/main/`;
+    return `<section class="nb-index">
+      <h3 class="nb-title">Notebooks <span class="counter">${total}</span></h3>
+      ${groups.map((g, gi) => `<details class="nb-group"${gi < 2 ? " open" : ""}>
+        <summary>${esc(g.name)} <span class="counter">${g.items.length}</span></summary>
+        <ol class="nb-list">${g.items.map(([title, path]) => {
+          const p = encodeURI(path);
+          return `<li><a href="${blob + p}" target="_blank" rel="noopener">${esc(title)}</a><a class="nb-colab" href="${colab + p}" target="_blank" rel="noopener" title="Open in Colab">Colab</a></li>`;
+        }).join("")}</ol>
+      </details>`).join("")}
+    </section>`;
+  }
+
   async function fetchReadme(repo) {
     if (cache.has(repo)) return cache.get(repo);
     const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/readme`, {
@@ -180,7 +199,8 @@
     $("d-links").innerHTML = linksHtml(p).replace(/<a /g, '<a class="btn" ');
     const body = $("d-body");
     body.scrollTop = 0;
-    body.innerHTML = `<p class="drawer-status">Loading README…</p>`;
+    const nb = notebooksHtml(slug);
+    body.innerHTML = nb + `<div id="d-readme"><p class="drawer-status">Loading README…</p></div>`;
 
     $("drawer").classList.add("is-open");
     $("drawer").setAttribute("aria-hidden", "false");
@@ -191,14 +211,17 @@
     try {
       const html = await fetchReadme(slug);
       if (state.open !== slug) return;
-      body.innerHTML = `<div class="md">${html}</div>`;
-      if (window.katex) renderMath(body);
-      else window.addEventListener("load", () => renderMath(body), { once: true });
+      const target = $("d-readme");
+      target.innerHTML = (nb ? `<h3 class="nb-title">README</h3>` : "") + `<div class="md">${html}</div>`;
+      if (window.katex) renderMath(target);
+      else window.addEventListener("load", () => renderMath(target), { once: true });
     } catch (e) {
       if (state.open !== slug) return;
-      body.innerHTML = `<p class="repo-desc">${esc(p.desc)}</p>
-        <p class="drawer-status">The README preview could not be loaded right now.</p>
-        <p><a class="btn" href="${esc(p.repo)}#readme" target="_blank" rel="noopener">Read it on GitHub</a></p>`;
+      $("d-readme").innerHTML = nb
+        ? `<p class="drawer-status"><a href="${esc(p.repo)}#readme" target="_blank" rel="noopener">Read the README on GitHub</a></p>`
+        : `<p class="repo-desc">${esc(p.desc)}</p>
+           <p class="drawer-status">The README preview could not be loaded right now.</p>
+           <p><a class="btn" href="${esc(p.repo)}#readme" target="_blank" rel="noopener">Read it on GitHub</a></p>`;
     }
   }
 

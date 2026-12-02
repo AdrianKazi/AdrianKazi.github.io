@@ -82,6 +82,20 @@ window.PROJECTS = [
   },
   {
     section: "science", featured: true,
+    title: "LLMs in PyTorch",
+    repo: GH + "LLMs-PyTorch",
+    desc: "61 notebooks on the full LLM stack: tokenization and BPE, embeddings, a GPT built up block by block, pretraining on FineWeb (initialization, dropout, numerical scaling), fine-tuning (learning rates, freezing, PEFT, clipping, schedulers) and instruction tuning of GPT-2. Based on Mike X Cohen's LLM course.",
+    tech: ["PyTorch", "GPT-2", "BERT", "FineWeb"], lang: "Jupyter Notebook", year: 2026, years: "2025–2026",
+  },
+  {
+    section: "science", featured: true,
+    title: "Deep Learning in PyTorch",
+    repo: GH + "DeepLearning-PyTorch",
+    desc: "70 notebooks of experiments on how networks learn, generalize and fail: gradient descent and ANNs from scratch, regularization, metaparameters (batch size, normalization, activations, losses, optimizers, LR decay), weight initialization, autoencoders, CNNs, transfer learning and RNN/LSTM/GRU, plus 7 projects. Based on Mike X Cohen's deep learning course.",
+    tech: ["PyTorch", "CNN", "Autoencoders", "RNN"], lang: "Jupyter Notebook", year: 2025, years: "2025–2026",
+  },
+  {
+    section: "science", featured: true,
     title: "LeVJEPA & SIGReg, Visually",
     repo: GH + "LeVJEPA-SigReg-Demo",
     extra: { label: "Open in Colab", url: "https://colab.research.google.com/github/AdrianKazi/LeVJEPA-SigReg-Demo/blob/main/LeVJEPA_SigReg_Demo.ipynb" },
@@ -136,12 +150,5 @@ window.PROJECTS = [
     repo: GH + "Attention_Mechanism_Intuition_and_Implementation",
     desc: "Self-attention built up from intuition to a working implementation.",
     tech: ["PyTorch", "Attention"], lang: "Jupyter Notebook", year: 2026,
-  },
-  {
-    section: "science", kind: "notes",
-    title: "LLMs in PyTorch",
-    repo: GH + "LLMs-PyTorch",
-    desc: "About 60 notebooks on the LLM stack: BPE tokenization, embeddings, a GPT built up block by block, pretraining on FineWeb (initialization, dropout, numerical scaling), fine-tuning (LR, freezing, PEFT, clipping, schedulers) and instruction tuning of GPT-2. Based on Mike X Cohen's LLM course.",
-    tech: ["PyTorch", "GPT-2", "FineWeb"], lang: "Jupyter Notebook", year: 2026,
   },
 ];

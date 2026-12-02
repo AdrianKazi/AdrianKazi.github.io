@@ -97,6 +97,37 @@
 }
 body.no-scroll { overflow: hidden; }
 
+/* ---------- Notebook index ---------- */
+.nb-index { margin-bottom: 32px; }
+.nb-title { font-size: 16px; font-weight: 600; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.nb-group { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: var(--bg); }
+.nb-group > summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.nb-group > summary::-webkit-details-marker { display: none; }
+.nb-group > summary::before { content: "▸"; color: var(--fg-muted); transition: transform 0.12s ease; }
+.nb-group[open] > summary::before { transform: rotate(90deg); }
+.nb-group > summary:hover { background: var(--bg-hover); border-radius: 8px; }
+.nb-list { margin: 0; padding: 4px 14px 12px 40px; }
+.nb-list li { padding: 3px 0; }
+.nb-list li::marker { color: var(--fg-muted); font-size: 12px; }
+.nb-colab {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 6px;
+  vertical-align: 1px;
+}
+.nb-colab:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
 /* ---------- Rendered README ---------- */
 .md { font-size: 15px; line-height: 1.6; color: var(--fg); word-wrap: break-word; }
 .md > article > *:first-child, .md > *:first-child { margin-top: 0; }
