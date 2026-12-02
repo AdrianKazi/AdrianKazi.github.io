@@ -63,7 +63,7 @@ window.PROJECTS = [
     demo: "https://www.slingerr.com",
     demoLabel: "Live app",
     desc: "Web app for finding people to join projects. Built and shipped with a small team; React front end. Live at slingerr.com.",
-    tech: ["React", "JavaScript"], lang: "JavaScript", year: 2024, years: "2023–2024",
+    tech: ["React", "JavaScript"], lang: "JavaScript", year: 2024,
   },
   {
     section: "engineering",
