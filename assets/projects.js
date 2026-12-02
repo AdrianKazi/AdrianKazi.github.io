@@ -93,7 +93,7 @@ window.PROJECTS = [
     section: "science", featured: true,
     title: "LLMs in PyTorch",
     repo: GH + "LLMs-PyTorch",
-    desc: "61 notebooks on the full LLM stack: tokenization and BPE, embeddings, a GPT built up block by block, pretraining on FineWeb (initialization, dropout, numerical scaling), fine-tuning (learning rates, freezing, PEFT, clipping, schedulers) and instruction tuning of GPT-2. Based on Mike X Cohen's LLM course.",
+    desc: "78 notebooks on the full LLM stack: tokenization and BPE, embeddings, a GPT built up block by block, pretraining on FineWeb (initialization, dropout, numerical scaling), fine-tuning (learning rates, freezing, PEFT, clipping, schedulers), instruction tuning and RLHF, quantitative and qualitative evaluation (perplexity, HellaSwag, KL divergence, MAUVE, 8-bit quantization), AI safety and first mech interp methods. Based on Mike X Cohen's LLM course.",
     tech: ["PyTorch", "GPT-2", "BERT", "FineWeb"], lang: "Jupyter Notebook", year: 2025,
   },
   {

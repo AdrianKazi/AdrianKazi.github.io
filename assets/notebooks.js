@@ -111,7 +111,7 @@ window.NOTEBOOKS = {
      "26_LLMs_Model_5_Multiple_Transformer_Blocks.ipynb"
     ],
     [
-     "Model 6: Multihead Attention Implementation",
+     "Model 6: Multihead Attention Implementaton",
      "27_LLMs_Model_6_Multihead_Attention_Implementaton.ipynb"
     ],
     [
@@ -229,7 +229,7 @@ window.NOTEBOOKS = {
      "53_LLMs_FineTuning_PEFT.ipynb"
     ],
     [
-     "CodeGen for Code Completion",
+     "CodeGen for Code Complition",
      "54_LLMs_FineTuning_CodeGen_for_Code_Complition.ipynb"
     ],
     [
@@ -259,7 +259,7 @@ window.NOTEBOOKS = {
    ]
   },
   {
-   "name": "Instruction tuning",
+   "name": "Instruction tuning and RLHF",
    "items": [
     [
      "Datasets",
@@ -272,6 +272,94 @@ window.NOTEBOOKS = {
     [
      "GPT-2 Large",
      "63_LLMs_InstructionTuning_GPT2Large.ipynb"
+    ],
+    [
+     "RLHF",
+     "64_LLMs_InstructionTuning_RLHF.ipynb"
+    ]
+   ]
+  },
+  {
+   "name": "Quantitative evaluation",
+   "items": [
+    [
+     "Basic Information",
+     "65_LLMs_QuantEval_Basic_Information.ipynb"
+    ],
+    [
+     "Numerical Issues with Logits",
+     "66_LLMs_QuantEval_Numerical_Issues_with_Logits.ipynb"
+    ],
+    [
+     "Perplexity",
+     "67_LLMs_QuantEval_Perplexity.ipynb"
+    ],
+    [
+     "Masked Word Prediction Accuracy",
+     "68_LLMs_QuantEval_Masked_Word_Prediction_Accuracy.ipynb"
+    ],
+    [
+     "HellaSwag",
+     "69_LLMs_QuantEval_HellaSwag.ipynb"
+    ],
+    [
+     "BitsAndBytes",
+     "70_LLMs_QuantEval_BitsAndBytes.ipynb"
+    ],
+    [
+     "HellaSwag on Zephyr-7B",
+     "71_LLMs_QuantEval_HellaSwag_on_Zephyr_7B.ipynb"
+    ],
+    [
+     "KL Divergence",
+     "72_LLMs_QuantEval_KL_Divergence.ipynb"
+    ],
+    [
+     "MAUVE",
+     "73_LLMs_QuantEval_MAUVE.ipynb"
+    ],
+    [
+     "MAUVE: GPT-2 small vs large",
+     "74_LLMs_QuantEval_MAUVE_GPT_Small_vs_Large.ipynb"
+    ]
+   ]
+  },
+  {
+   "name": "Qualitative evaluation",
+   "items": [
+    [
+     "Distributions of hidden-state activations",
+     "76_LLMs_QualEvals_Distributions_of_Hidden-State_Activations.ipynb"
+    ],
+    [
+     "Heatmaps of Tokens for Qualitative Inspection",
+     "77_LLMs_QualEvals_Heatmaps_of_Tokens_for_Qualitative_Inspection.ipynb"
+    ],
+    [
+     "Visualize Single Token Predictions",
+     "78_LLMs_QualEvals_Visualize_Single_Token_Predictions.ipynb"
+    ]
+   ]
+  },
+  {
+   "name": "AI safety",
+   "items": [
+    [
+     "AI safety",
+     "79_LLMs_AISafety.ipynb"
+    ]
+   ]
+  },
+  {
+   "name": "Mech interp: non-causal methods",
+   "items": [
+    [
+     "Advanced Cosine Similarity",
+     "80_LLMs_NonCausalMechInterp_Advanced_Cosine_Similarity.ipynb"
+    ],
+    [
+     "t-SNE and DBSCAN",
+     "81_LLMs_NonCausalMechInterp_T-SNE_and_DBSCAN.ipynb"
     ]
    ]
   }
