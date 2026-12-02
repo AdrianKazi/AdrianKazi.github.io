@@ -70,7 +70,7 @@ window.PROJECTS = [
     title: "Neural Heart Disease Classifier",
     repo: GH + "Neural_Heart_Disease_Classifier",
     desc: "Complete supervised workflow in PyTorch on clinical data: preprocessing, scaling, network design, K-fold cross-validation and ROC-AUC evaluation.",
-    tech: ["PyTorch", "scikit-learn"], lang: "Jupyter Notebook", year: 2025,
+    tech: ["PyTorch", "scikit-learn"], lang: "Jupyter Notebook", year: 2022,
   },
 
   // ---------- Science ----------
