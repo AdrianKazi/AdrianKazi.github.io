@@ -54,7 +54,7 @@ window.PROJECTS = [
     repo: GH + "Fraud-Rank-App",
     demo: "https://fraud-rank.streamlit.app",
     desc: "Streamlit app that ranks bank customers for AML investigation. Heuristics for card theft, push-payment scams and money mules turn transactions into behavioural variables; per-customer Prophet and Isolation Forest models score how far each period departs from that customer's own normal. Started as my SGH thesis; the live app may need a minute to wake up.",
-    tech: ["Prophet", "Isolation Forest", "Streamlit", "pandas"], lang: "Python", year: 2024, years: "2022–2024",
+    tech: ["Prophet", "Isolation Forest", "Streamlit", "pandas"], lang: "Python", year: 2021,
   },
   {
     section: "engineering",
