@@ -58,6 +58,15 @@ window.PROJECTS = [
   },
   {
     section: "engineering",
+    title: "Slingerr",
+    slug: "Slingerr",
+    demo: "https://www.slingerr.com",
+    demoLabel: "Live app",
+    desc: "Web app for finding people to join projects. Built and shipped with a small team; React front end. Live at slingerr.com.",
+    tech: ["React", "JavaScript"], lang: "JavaScript", year: 2024, years: "2023–2024",
+  },
+  {
+    section: "engineering",
     title: "Neural Heart Disease Classifier",
     repo: GH + "Neural_Heart_Disease_Classifier",
     desc: "Complete supervised workflow in PyTorch on clinical data: preprocessing, scaling, network design, K-fold cross-validation and ROC-AUC evaluation.",

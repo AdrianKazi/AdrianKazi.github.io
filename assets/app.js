@@ -6,12 +6,12 @@
     kind: "project",
     ...p,
     _i: i,
-    slug: p.repo.replace(/^https:\/\/github\.com\/[^/]+\//, "").replace(/\/.*$/, ""),
+    slug: p.slug || p.repo.replace(/^https:\/\/github\.com\/[^/]+\//, "").replace(/\/.*$/, ""),
   }));
   const SECTIONS = window.SECTIONS;
   const PROFILE = window.PROFILE;
 
-  const LANG_COLORS = { "Jupyter Notebook": "#DA5B0B", Python: "#3572A5", HTML: "#e34c26" };
+  const LANG_COLORS = { "Jupyter Notebook": "#DA5B0B", Python: "#3572A5", HTML: "#e34c26", JavaScript: "#f1e05a" };
 
   const ICONS = {
     repo: '<path d="M3.25 13.75V3.25a1.5 1.5 0 0 1 1.5-1.5h8.5v10H4.75a1.5 1.5 0 0 0-1.5 1.5Zm0 0a1.5 1.5 0 0 0 1.5 1h1.75M9.5 14.75h3.75v-3"/><path d="M6 14.75v-2.5h3.5v2.5l-1.75-1-1.75 1Z"/>',
@@ -66,8 +66,8 @@
   // ---------- Toggle + cards ----------
   function linksHtml(p) {
     return [
-      `<a href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("repo", 14)}Code</a>`,
-      p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${icon("link", 14)}Live demo</a>` : "",
+      p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener">${icon("repo", 14)}Code</a>` : "",
+      p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${icon("link", 14)}${esc(p.demoLabel || "Live demo")}</a>` : "",
       p.paper ? `<a href="${esc(p.paper)}" target="_blank" rel="noopener">${icon("file", 14)}Paper</a>` : "",
       p.extra ? `<a href="${esc(p.extra.url)}" target="_blank" rel="noopener">${icon("browser", 14)}${esc(p.extra.label)}</a>` : "",
     ].join("");
@@ -83,7 +83,7 @@
       <div class="repo-head">
         <span class="repo-title">${esc(p.title)}</span>
         ${labels}
-        <span class="preview-hint">${icon("book", 14)}README</span>
+        <span class="preview-hint">${icon("book", 14)}${p.repo ? "README" : "Details"}</span>
       </div>
       <p class="repo-desc">${esc(p.desc)}</p>
       <div class="repo-meta">
@@ -207,6 +207,11 @@
     $("scrim").classList.add("is-open");
     document.body.classList.add("no-scroll");
     $("d-close").focus();
+
+    if (!p.repo) {
+      $("d-readme").innerHTML = `<p class="repo-desc">${esc(p.desc)}</p>`;
+      return;
+    }
 
     try {
       const html = await fetchReadme(slug);
