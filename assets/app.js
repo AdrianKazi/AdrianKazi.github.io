@@ -89,7 +89,7 @@
       <div class="repo-meta">
         ${p.lang ? `<span class="lang"><span class="lang-dot" style="background:${LANG_COLORS[p.lang] || "#8b949e"}"></span>${esc(p.lang)}</span>` : ""}
         ${p.tech && p.tech.length ? `<span class="tech">${p.tech.map(esc).join(" · ")}</span>` : ""}
-        <span>${esc(p.years || p.year)}</span>
+        ${p.years || p.year ? `<span>${esc(p.years || p.year)}</span>` : ""}
         ${linksHtml(p)}
       </div>
     </li>`;
