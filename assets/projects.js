@@ -38,7 +38,7 @@ window.PROJECTS = [
     repo: GH + "AWS-DeepRacer-PPO-Agent-Full",
     paper: GH + "AWS-DeepRacer-PPO-Agent-Full/blob/main/AWS_DeepRacer_PPO_Agent_Architecture_and_Training.pdf",
     desc: "Custom PPO agent driving from raw front-camera input, with its own Gym adapter, Docker setup and configs. Converged to five consecutive clean laps on reInvent2019_wide. The report covers the CNN, reward shaping, training dynamics and failure cases on harder tracks.",
-    tech: ["PPO", "PyTorch", "Docker", "AWS DeepRacer"], lang: "Python", year: 2025,
+    tech: ["PPO", "PyTorch", "Docker", "AWS DeepRacer"], lang: "Python", year: 2024,
   },
   {
     section: "engineering",
